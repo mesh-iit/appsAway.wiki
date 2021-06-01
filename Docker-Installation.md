@@ -1,6 +1,9 @@
-## ℹ Introduction
+## 🐳  Introduction
+
+Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly
 
 This page is meant to be used by users as a guideline to install and configure Docker on a machine. 
+
 You can download and install Docker on multiple platforms. Refer to the following section and choose the best installation path for you.
 
 ## 🛠 Installation
@@ -11,7 +14,6 @@ Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/
 
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
-
 
 `docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
 
