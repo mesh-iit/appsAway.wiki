@@ -1,17 +1,22 @@
-# 🐳  Introduction
+<img align="left" width="120" src="https://www.docker.com/sites/default/files/d8/2019-07/Moby-logo.png"> 
 
+# Introduction
+
+<br />
 Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly
 
 This page is meant to be used by users as a guideline to install and configure Docker on a machine. 
 
 You can download and install Docker on multiple platforms. Refer to the following section and choose the best installation path for you.
 
-## 🛠 Installation
+## Installation
+
 
 <img align="left" width="40" src="https://docs.docker.com/images/linux_48.svg"> 
 
 ### Install Docker Desktop on Linux
 
+<br />
 Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found in the following [link](https://docs.docker.com/engine/install/).
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
@@ -27,6 +32,7 @@ X11 (X Windows System) is the **GUI environment in Unix operating systems**. Sin
 <img align="left" width="40" src="https://docs.docker.com/images/apple_48.svg"> 
 
 ### Install Docker Desktop on Mac
+<br />
 A native application using the **macOS** **sandbox** security model which delivers all Docker tools to your Mac.
 
 
@@ -70,6 +76,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 <img align="left" width="40" src="https://docs.docker.com/images/windows_48.svg"> 
 
 ### Install Docker Desktop on Windows
+<br />
 A native **Windows** application which delivers all Docker tools to your Windows computer.
 
 Please follow the [official instructions](https://docs.docker.com/docker-for-windows/install/) to proceed with the installation.
@@ -86,10 +93,12 @@ Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and 
 </p>
 
 2. **Test it out** 
+    
     To test it out, find your **IP address** and enter the following command: 
 
     `docker run -e DISPLAY=YOUR_IP_ADDR:0 gns3/xeyes`
     
+
     You should now see some **rolling eyes** (🤞🏼)
     
 <p align="center">
