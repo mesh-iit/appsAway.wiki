@@ -46,7 +46,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 <img src="https://miro.medium.com/max/700/1*zMO-bPar1Z1AUUH-O2WBfw.png" alt="drawing" width="400"/>
 </p>
 
-2. **Get your IP adn run xhost**
+3. **Get your IP adn run xhost**
 
     The **xhost** program is used to add and delete host names or user names to the list allowed to make connections to the X server. In the case of hosts, this provides a rudimentary form of privacy control and security.
  
@@ -54,7 +54,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
     
     `xhost + YOUR_IP_ADDR` 
 
-3. **Test it out** 
+4. **Test it out** 
  
     `docker run --rm -e DISPLAY=YOUR_IP_ADDR:0 -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
     
