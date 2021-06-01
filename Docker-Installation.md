@@ -1,3 +1,9 @@
+
+Install Docker Desktop on Linux
+
+
+
+
 ## 🐳  Introduction
 
 Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly
@@ -8,10 +14,11 @@ You can download and install Docker on multiple platforms. Refer to the followin
 
 ## 🛠 Installation
 
-### <img src="https://docs.docker.com/images/linux_48.svg"/> Install Docker Desktop on Linux
+<img align="left" width="40" src="https://docs.docker.com/images/linux_48.svg"> 
+
+### Install Docker Desktop on Linux
 
 Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found in the following [link](https://docs.docker.com/engine/install/).
-
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
 
@@ -20,11 +27,12 @@ X11 (X Windows System) is the **GUI environment in Unix operating systems**. Sin
  You should now see some **rolling eyes** 🤞🏼
     
 <p align="center">
-<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
+<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="100"/>
 </p>
 
+<img align="left" width="40" src="https://docs.docker.com/images/apple_48.svg"> 
 
-### <img src="https://docs.docker.com/images/apple_48.svg"/> Install Docker Desktop on Mac
+### Install Docker Desktop on Mac
 A native application using the **macOS** **sandbox** security model which delivers all Docker tools to your Mac.
 
 
@@ -61,10 +69,12 @@ In order to enable GUI rendering from the docker to your host machine you will n
     You should now see some **rolling eyes** 🤞🏼
     
 <p align="center">
-<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
+<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="100"/>
 </p>
 
-### <img src="https://docs.docker.com/images/windows_48.svg"/> Install Docker Desktop on Windows
+<img align="left" width="40" src="https://docs.docker.com/images/windows_48.svg"> 
+
+### Install Docker Desktop on Windows
 A native **Windows** application which delivers all Docker tools to your Windows computer.
 
 Please follow the [official instructions](https://docs.docker.com/docker-for-windows/install/) to proceed with the installation.
@@ -87,7 +97,7 @@ Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and 
     You should now see some **rolling eyes** (🤞🏼)
     
 <p align="center">
-<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
+<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="100"/>
 </p>
 
 ### 👨🏻‍💻 Maintainers
