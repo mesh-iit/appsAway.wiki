@@ -21,7 +21,7 @@ Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
 
-`docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
+`docker run --rm -e DISPLAY -v ${XAUTHORITY}:/root/.Xauthority -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
 
  You should now see some **rolling eyes** 🤞🏼
     
