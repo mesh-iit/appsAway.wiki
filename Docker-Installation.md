@@ -85,7 +85,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 
 1. **Install VcXsrv Windows X Server** 
 
-Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and **Install & start XLaunch** with usual Windows setup (a.k.a. next next) until you get to **Extra Settings**. Check all options as below and finish configuration. It's important to disable access control. Otherwise, the request from Docker will be rejected.
+    Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and **Install & start XLaunch** with usual Windows setup (a.k.a. next next) until you get to **Extra Settings**. Check all options as below and finish configuration. It's important to disable access control. Otherwise, the request from Docker will be rejected.
 
 
 <p align="center">
