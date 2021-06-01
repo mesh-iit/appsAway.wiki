@@ -7,7 +7,11 @@ You can download and install Docker on multiple platforms. Refer to the followin
 ### <img src="https://docs.docker.com/images/linux_48.svg"/> Install Docker Desktop on Linux 
 
 Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found [here](https://docs.docker.com/engine/install/)
- 
+
+X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install xQuartz or XLaunch as Linux already has it. We only need to run this command:
+
+`docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
+
 ### <img src="https://docs.docker.com/images/apple_48.svg"/> Install Docker Desktop on Mac
 A native application using the **macOS** **sandbox** security model which delivers all Docker tools to your Mac.
 
@@ -16,21 +20,11 @@ Please follow the [official instructions](https://docs.docker.com/docker-for-mac
 
 In order to enable GUI rendering from the docker to your host machine you will need to complete these **simple extra steps**:
 
-1. **Install socat** ([homebrew](https://brew.sh/) required) 
-
-    The first thing we need is **socat**, a unix tool that creates two bidirectional streams between two endpoints. Our end goal is to create a connection between the docker container that runs a graphical application and the X window system on our OS X host operating system. 
-
-    `brew install socat`
-
-    to launch **socat** please use the following command:
-    
-    `socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\"`
-
-2. **Install Xquartz** 
+1. **Install Xquartz** ([homebrew](https://brew.sh/) required) 
 
    `brew install --cask xquartz`
 
-3. **Setup Xquartz**
+2. **Setup Xquartz**
 
     Once installed, **logout** and **log back in**, and add special flag to Xquartz: 
 
@@ -40,10 +34,17 @@ In order to enable GUI rendering from the docker to your host machine you will n
 <img src="https://miro.medium.com/max/700/1*zMO-bPar1Z1AUUH-O2WBfw.png" alt="drawing" width="400"/>
 </p>
 
-4. **Test it out** 
-    To test it out, find your **IP address** and enter the following command: 
+2. **Get your IP adn run xhost**
 
-    `docker run -e DISPLAY=**YOUR_IP_ADDR**:0 gns3/xeyes`
+    The **xhost** program is used to add and delete host names or user names to the list allowed to make connections to the X server. In the case of hosts, this provides a rudimentary form of privacy control and security.
+ 
+    `ipconfig getifaddr en0` (use **en1** for **wired** connections or **en0** for **wi-fi** connections )
+    
+    `xhost + YOUR_IP_ADDR` 
+
+3. **Test it out** 
+ 
+    `docker run --rm -e DISPLAY=YOUR_IP_ADDR:0 -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
     
     You should now see some **rolling eyes** (hopefully 😄 )
     
@@ -56,10 +57,29 @@ A native **Windows** application which delivers all Docker tools to your Windows
 
 Please follow the [official instructions](https://docs.docker.com/docker-for-windows/install/) to proceed with the installation.
 
+In order to enable GUI rendering from the docker to your host machine you will need to complete these **simple extra steps**:
 
+1. **Install VcXsrv Windows X Server** ([homebrew](https://brew.sh/) required) 
+
+Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and **Install & start XLaunch** with usual Windows setup (a.k.a. next next) until you get to **Extra Settings**. Check all options as below and finish configuration. It's important to disable access control. Otherwise, the request from Docker will be rejected.
+
+<p align="center">
+<img src="https://cuneyt.aliustaoglu.biz/en/content/images/2018/11/xlaunch.png" width="400"/>
+</p>
+
+2. **Test it out** 
+    To test it out, find your **IP address** and enter the following command: 
+
+    `docker run -e DISPLAY=YOUR_IP_ADDR:0 gns3/xeyes`
+    
+    You should now see some **rolling eyes** (hopefully 😄 )
+    
+<p align="center">
+<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
+</p>
 
 ### 👨🏻‍💻 Maintainers
-This repository is maintained by:
+This page is maintained by:
 
 | | |
 |:---:|:---:|
