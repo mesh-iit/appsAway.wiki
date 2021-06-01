@@ -44,6 +44,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 
     `open -a Xquartz` and open up the preferences from the top menu and go to the last tab, **security**. There you need to make sure the **allow connections from network clients** is checked **on** as shown below. 
 
+
 <p align="center">
 <img src="https://miro.medium.com/max/700/1*zMO-bPar1Z1AUUH-O2WBfw.png" alt="drawing" width="400"/>
 </p>
@@ -78,6 +79,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 1. **Install VcXsrv Windows X Server** 
 
 Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and **Install & start XLaunch** with usual Windows setup (a.k.a. next next) until you get to **Extra Settings**. Check all options as below and finish configuration. It's important to disable access control. Otherwise, the request from Docker will be rejected.
+
 
 <p align="center">
 <img src="https://cuneyt.aliustaoglu.biz/en/content/images/2018/11/xlaunch.png" width="400"/>
