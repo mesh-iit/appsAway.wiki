@@ -10,14 +10,14 @@ You can download and install Docker on multiple platforms. Refer to the followin
 
 ### <img src="https://docs.docker.com/images/linux_48.svg"/> Install Docker Desktop on Linux
 
-Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found [here](https://docs.docker.com/engine/install/)
+Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found in the following [link](https://docs.docker.com/engine/install/).
 
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
 
 `docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
 
- You should now see some **rolling eyes** (🤞🏼)
+ You should now see some **rolling eyes** 🤞🏼
     
 <p align="center">
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
@@ -58,7 +58,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
  
     `docker run --rm -e DISPLAY=YOUR_IP_ADDR:0 -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
     
-    You should now see some **rolling eyes** (🤞🏼)
+    You should now see some **rolling eyes** 🤞🏼
     
 <p align="center">
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
