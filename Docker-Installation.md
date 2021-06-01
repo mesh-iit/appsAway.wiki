@@ -4,13 +4,23 @@ This page is meant to be used by users as a guideline to install and configure D
 You can download and install Docker on multiple platforms. Refer to the following section and choose the best installation path for you.
 
 ## 🛠 Installation
-### <img src="https://docs.docker.com/images/linux_48.svg"/> Install Docker Desktop on Linux 
+
+### <img src="https://docs.docker.com/images/linux_48.svg"/> Install Docker Desktop on Linux
 
 Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found [here](https://docs.docker.com/engine/install/)
 
-X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install xQuartz or XLaunch as Linux already has it. We only need to run this command:
+
+X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
+
 
 `docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
+
+ You should now see some **rolling eyes** (🤞🏼)
+    
+<p align="center">
+<img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
+</p>
+
 
 ### <img src="https://docs.docker.com/images/apple_48.svg"/> Install Docker Desktop on Mac
 A native application using the **macOS** **sandbox** security model which delivers all Docker tools to your Mac.
@@ -46,7 +56,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
  
     `docker run --rm -e DISPLAY=YOUR_IP_ADDR:0 -v /tmp/.X11-unix:/tmp/.X11-unix gns3/xeyes`
     
-    You should now see some **rolling eyes** (hopefully 😄 )
+    You should now see some **rolling eyes** (🤞🏼)
     
 <p align="center">
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
@@ -72,7 +82,7 @@ Download xServer from this [link](https://sourceforge.net/projects/vcxsrv/) and 
 
     `docker run -e DISPLAY=YOUR_IP_ADDR:0 gns3/xeyes`
     
-    You should now see some **rolling eyes** (hopefully 😄 )
+    You should now see some **rolling eyes** (🤞🏼)
     
 <p align="center">
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="200"/>
