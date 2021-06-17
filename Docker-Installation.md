@@ -35,6 +35,7 @@ X11 (X Windows System) is the **GUI environment in Unix operating systems**. Sin
 
 ### Install Docker Desktop on Mac
 <br />
+
 A native application using the **macOS** **sandbox** security model which delivers all Docker tools to your Mac.
 
 
@@ -79,6 +80,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 
 ### Install Docker Desktop on Windows
 <br />
+
 A native **Windows** application which delivers all Docker tools to your Windows computer.
 
 Please follow the [official instructions](https://docs.docker.com/docker-for-windows/install/) to proceed with the installation.
