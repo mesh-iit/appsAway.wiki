@@ -17,6 +17,8 @@ You can download and install Docker on multiple platforms. Refer to the followin
 ### Install Docker Desktop on Linux
 
 <br />
+
+
 Please follow the [official Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/) to proceed with the installation. Installation on other distributions can be found in the following [link](https://docs.docker.com/engine/install/).
 
 X11 (X Windows System) is the **GUI environment in Unix operating systems**. Since it's a native Linux platform we don't need to install **xQuartz** or **XLaunch** as Linux already has it. We only need to run this command:
