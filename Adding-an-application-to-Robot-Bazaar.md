@@ -425,9 +425,10 @@ Once these steps are completed, you can click `Next`. This will take you to a fi
 Now that you have submitted your application on Robot-Bazaar, two `pull-requests` will be opened in `appsAway` to evaluate and, if need be, change something in the application before we can add it to the database of applications available. To check on the status, you can check the available [`pull-requests`](https://github.com/icub-tech-iit/appsAway/pulls). You will also be tagged in the `pull-request`, so you can instead check your notifications on GitHub. **Note:** The pull-requests can take up to 5 minutes to be opened.
 
 The `pull-requests` will tackle different things:
-- a first `pull-request` will 
+- A first `pull-request` will handle the information to be displayed in Robot-Bazaar, and will be named `Adding user changes into the website`. This will add the information you already submitted, plus some pre-generated text for guiding the users to run the application. Once this PR is merged, you can introduce further changes directly on the website, including explanation text and/or descriptions of the application;
+- A second `pull-request` will handle the application files to be added to appsAway, and will be named `Adding new applications to the website`. This will add the `YML` files to the demo folder with the name you specified when adding the application, in the `demos` folder within appsAway repository. If you added your application using `XML` files, this is the right time to check if the files were converted correctly, and change any possible mistakes;
 
-
+These `pull-requests` are then reviewed by our team and merged if no issues are found. The application will then be available on the website! **Note:** resetting the database can take from 5 to 10 minutes.
 
 </details>
 
