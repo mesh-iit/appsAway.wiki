@@ -10,7 +10,7 @@ There are two main methods for adding your application to the `Robot-Bazaar` web
 
 ## Using YML files
 
-In the `RAPID` deployment system, we make use of `YML` files to identify which modules to run in which machines, using different images. In this section we will explain how a `YML` file is created for your own application, for the two different deployment systems: `docker swarm` and `docker compose`. For the description of these files we will use terms like `images`, `containers`, `services` and `volumes`.
+In the `RAPID` deployment system, we make use of `YML` files to identify which modules to run in which machines, using different images. In this section we will explain how a `YML` file is created for your own application, for the two different deployment systems: `docker swarm` and `docker compose`. For the description of these files we will use terms like `images`, `containers`, `services` and `volumes`. Check the official [Docker documentation](https://docs.docker.com/compose/compose-file/compose-file-v3) for `YML` files for more details.
 
 <details>
     <summary>Click for a brief description of what an <code>image</code>, <code>container</code>, <code>service</code> and <code>volumes</code> are!</summary>
@@ -36,21 +36,153 @@ Docker volumes are directories and files that exist on the host file system outs
 <hr>
 </details> 
 
-### YML for docker swarm
+<details>
+  <summary><h3>YML for docker swarm</h3></summary>
 
 A deployment using `docker swarm` is meant to divide the workload across machines, but only in situations that **don't have specific requirements** such as a display or control boards (e.g.: `icub-head`). As such, you should include in your swarm `YML` the following modules:
 - modules that **don't require** a display or particular devices;
 - modules that **require** GPU access;
 - connections between ports;
 
-#### defining your images/containers
+#### Defining your images/containers
 
+The first block in any `YML` files consists of the generic definition of your containers. You can define multiple blocks (e.g.: starting from different images), but generally one should keep it as simple as possible. The identifiers in this block are:
+- name and pointer: this opens the container block. It gives a name and a pointer to the container definition:
+```yml
+x-yarp-base: &yarp-base
+```
+- image: this identifies the base image (with version) from which to start the container:
+```yml
+image: icubteamcode/grasp-the-ball:v2022.02.0_sources
+```
+- environment variables: here we specify which variables to use, and optionally their value (if they are not defined in the host machine):
+```yml
+environment:
+  - YARP_FORWARD_LOG_ENABLE=1
+```
+- volumes: we specify which volumes are used by the container, which is the path inside the container and in the host machine (`host_path:container_path`):
+```yml
+volumes:
+  - "${HOME}/${YARP_CONF_PATH}:/root/.config/yarp"
+```
+- networks: we specify which networks the container can connect to. Generally this will be the network of the host, but you can add others for specific situations. Bear in mind you need to define the network at the end of the file (described further down in this tutorial):
+```yml
+networks:
+  - hostnet
+```
 
-The first block in any `YML` files consists of the generic definition of your containers. 
+After adding the different identifiers, your container block should look like the following (example):
+```yml
+x-yarp-base: &yarp-base
+  image: icubteamcode/grasp-the-ball:v2022.02.0_sources
+  environment:
+    - YARP_FORWARD_LOG_ENABLE=1
+    - CALIB_COLOR
+    - CALIB_OFFSETS
+    - ARM
+    - YARP_ROBOT_NAME
+  volumes:
+    - "${HOME}/${YARP_CONF_PATH}:/root/.config/yarp"
+    - "${APPSAWAY_DEMOREDBALL_CONTEXT}:/usr/local/share/ICUBcontrib/contexts/demoRedBall/"
+  networks:
+    - hostnet
+```
+
+#### Defining your services
+
+With the base container block defined, we can start lining up our services. Each service will start their own container, based on the block we defined, and run an instruction we specify. To define a service, we must specify the following:
+- name of the service: this is a unique identifier for this particular service, and should be different from all other services. When checking which containers are running on a machine, this name will be appended to the container name in order to identify which service is connected to it:
+```yml
+yserver:
+```
+- Which image/container to use: For the `RAPID` deployment system we make use of container blocks as defined above, so we can use a pointer (`yarp-base`), but a user could also specify here directly the image, environment variables, etc to be used in this service:
+```yml
+<<: *yarp-base
+```
+- Deployment constraints and options: here we can add constraints on the deployment (e.g.: which machine to run on), and some other options. for a comprehensive list of the available options and their uses, check the [docker documentation](https://docs.docker.com/compose/compose-file/compose-file-v3/#deploy) for the deploy option. An example of common usage, restricting a service to run on the manager/console and only restart if it exits with errors:
+```yml
+deploy:
+  placement:
+    constraints: [node.role == manager]
+  restart_policy:
+    condition: on-failure
+```
+- Command: this will be the command to execute in the service. This can be a single executable, or a series of bash/shell commands to be executed:
+```yml
+# simple command to just run yarp server:
+command: yarpserver
+# or in the case we want to send multiple commands as in shell (in this case running sh as executable, with the commands in quotes):
+command: sh -c "yarp where | grep 'is available at ip' > /dev/null ; if [ ! $$? -eq 0 ]; then yarpserver --read; fi"
+```
+
+Finally, we finish with the definition of the networks used. We can specify if the network is available to the host machine (`external`):
+```yml
+networks:
+  hostnet:
+    external: true
+    name: host
+```
+This will link to the `network` definition in the container block defined above.
+
+<details>
+    <summary>Click here for a complete example of a swarm <code>YML</code> file:</summary>
+
+```yml
+version: "3.7"
+
+x-yarp-base: &yarp-base
+  image: icubteamcode/speech:v2022.02.0_sources
+  environment:
+    - YARP_FORWARD_LOG_ENABLE=1
+    - FILE_INPUT=${KEY_FILE}
+    - LANGUAGE_SPEECH_INPUT
+    - GOOGLE_PROCESS_INPUT
+  volumes:
+    - "${HOME}/${YARP_CONF_PATH}:/root/.config/yarp"
+    - "${HOME}/${APPSAWAY_APP_PATH_NOT_CONSOLE}/key_folder:/root/authorization"
+  networks:
+    - hostnet
+
+services:
+  yserver:
+    <<: *yarp-base
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      restart_policy:
+        condition: on-failure
+    command: sh -c "yarp where | grep 'is available at ip' > /dev/null ; if [ ! $$? -eq 0 ]; then yarpserver --read; fi"
+
+#------------------------------------------------------------------------------------------------
+  yDemoGoogleSpeech:
+    <<: *yarp-base
+    deploy:
+      placement:
+        constraints: [node.labels.type != head]
+    command: sh -c "yarp wait /microphone/audio:o; googleSpeech --language_code ${LANGUAGE_SPEECH_INPUT}"
+
+networks:
+  hostnet:
+    external: true
+    name: host
+
+```
+</details>
+
+</details>
+
+<details>
+<summary><h3>YML for docker compose</h3></summary>
+
+</details>
 
 ## Using XML files
 
 It is quite common in the world of research using `iCub` robot and friends to use `XML` files to configure your applications, since it is used by `yarpmanager` to launch and connect your different modules in your machine.
+
+<details>
+
+<summary><h3>Building your XML file</h3></summary>
 
 To create your application in an `XML` file, you will have to add each individual `module` using the following format:
 
@@ -108,3 +240,6 @@ The identifiers in this case are:
     </connection>
 </application>
 ```
+</details>
+
+</details>
