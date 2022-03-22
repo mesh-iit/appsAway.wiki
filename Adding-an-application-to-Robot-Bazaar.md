@@ -191,16 +191,37 @@ ports:
 ```yml
 network_mode: "host"
 ```
-- If the services are meant to access any particular device from the host machine, we have to give `priviledges` to the container:
+- If the services are meant to access any particular device from the host machine, we have to give `privileges` to the container:
 ```yml
 privileged: true
 ```
+With the differences to the container block, we will have the following block:
+```yml
+x-yarp-base: &yarp-base
+  image: icubteamcode/grasp-the-ball:v2022.02.0_sources
+  environment:
+    - YARP_FORWARD_LOG_ENABLE=1
+    - CALIB_COLOR
+    - CALIB_OFFSETS
+    - ARM
+    - YARP_ROBOT_NAME
+  volumes:
+    - "${HOME}/${YARP_CONF_PATH}:/root/.config/yarp"
+    - "${APPSAWAY_DEMOREDBALL_CONTEXT}:/usr/local/share/ICUBcontrib/contexts/demoRedBall/"
+  ports:
+    - "10000:10000"
+  network_mode: "host"
+  privileged: true
+```
+
 
 </details>
 
+**Important Note:** `docker swarm` `YML` files are not equivalent to `docker compose` ones. Generally, files created for `docker compose` will work in `docker swarm`, with some limitations (some parameters are simply ignored), but the opposite is almost never true!!!!
+
 ## Using XML files
 
-It is quite common in the world of research using `iCub` robot and friends to use `XML` files to configure your applications, since it is used by `yarpmanager` to launch and connect your different modules in your machine.
+It is quite common in the world of research using the `iCub` robot and friends to use `XML` files to configure your applications, since it is used by `yarpmanager` to launch and connect your different modules in your machine.
 
 <details>
 
