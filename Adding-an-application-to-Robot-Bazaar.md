@@ -174,6 +174,28 @@ networks:
 <details>
 <summary><h3>YML for docker compose</h3></summary>
 
+A deployment using `docker compose` is going to deploy its services **only on the machine you are deploying it on**. While this means it has limitations when using multiple machines, it allows for usage of devices not permitted when launching with `swarm`, such as displays and control boards. As such, you should include in your compose `YML` the following modules:
+- modules that **require** a display or particular devices;
+- modules that have `GUIs`;
+- modules that are meant to run in the `icub-head`;
+
+#### Defining your images/containers
+
+In general, there are very few differences in the definition of the containers block between `swarm` and `compose`. Here we highlight the main differences:
+- We need to specify the `yarpserver` port for the container to connect to the server. All other ports opened by `yarp` will be ok, but we need to open the one required by `yarpserver`:
+```yml
+ports:
+  - "10000:10000"
+```
+- Instead of specifying which `networks` the container will be connected to, we instead specify a network mode for the container (e.g.: host machine network, or internal (docker) network):
+```yml
+network_mode: "host"
+```
+- If the services are meant to access any particular device from the host machine, we have to give `priviledges` to the container:
+```yml
+privileged: true
+```
+
 </details>
 
 ## Using XML files
