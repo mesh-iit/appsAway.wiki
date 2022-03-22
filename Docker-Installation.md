@@ -1,4 +1,4 @@
-<img align="left" width="120" src="https://www.docker.com/sites/default/files/d8/2019-07/Moby-logo.png"> 
+<img align="left" width="120" src="https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png"> 
 
 # Introduction
 
