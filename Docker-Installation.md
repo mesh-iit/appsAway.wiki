@@ -61,7 +61,7 @@ In order to enable GUI rendering from the docker to your host machine you will n
 
 3. **bidirectional streams**
 
-Our end goal is to create a connection between the `docker container` that runs a graphical application and the `X window system` on our OS X host operating system. We can do this in two ways. Either use Soca or xhost. We had success in using any of these methods. 
+Our end goal is to create a connection between the `docker container` that runs a graphical application and the `X window system` on our OS X host operating system. We can do this in two ways. Either use Socat or xhost. We had success in using any of these methods. 
 
   * **Use Socat**
 
