@@ -379,6 +379,8 @@ Once you are sure these files are set correctly, we can start adding your applic
 <details>
 <summary><h2>Adding your application through Robot-Bazaar</h2></summary>
 
+### Setting up your application on the website
+
 To start this process, you should access [Robot-Bazaar](https://robot-bazaar.iit.it/homepage). The very first step is to login with your github account:
 
 ![login_scrnshot](https://user-images.githubusercontent.com/9463167/159508596-0f1693fb-883b-45df-ba3f-811911c2da72.png)
@@ -407,7 +409,25 @@ Clicking it will open a form to add your application! The sections denoted with 
 - `Available file formats` indicates whether you want to submit your application in an `XML` or `YML` file. All `XML` files are automatically converted into the corresponding `YML` files on the server, however you should keep in mind that this might not be 100% accurate for more complex applications (particularly in relation to the modules that require `GUI` to run);
 - You can upload some files to show for your application (e.g.: screenshots of the application running), and also some images explaining the architecture (both are optional);
 
-Once these steps are completed, the user can select `Next` to proceed to the next page of the form. 
+Once these steps are completed, the user can select `Next` to proceed to the next page of the form. In this page we will fill some data regarding the setup of the application within [appsAway repository](https://github.com/icub-tech-iit/appsAway):
+- GitHub folder name: this will be the name that will be given to your application folder within appsAway. You should make sure you don't use the same name as other demos - if this happens, look into the [demos](https://github.com/icub-tech-iit/appsAway/tree/master/demos) folder to check if it already exists;
+- Upload your files: Here you can upload all the necessary files for your application:
+  - If you selected `YML` in the previous page, you will be asked to submit the `swarm` (`main.yml`) and the two `compose` (`composeHead.yml` and `composeGui.yml`) files, of which only the `main.yml` is mandatory;
+  - If you selected `XML` in the previous page, you will be asked to submit the `XML` file. Additionally, you will have to specify the images used for the application (mandatory);
+  - in `Folders Files` you should submit the GUI folder (containing the `gui_conf.ini`, mandatory, and an image of your application), and any assets that are required by your application inside an `assets` folder (optional);
+
+If you select both `Robot` and `Laptop` on the platforms, you will have to do this twice - **make sure you use a different, representative name for the GitHub folder!** (e.g.: `myAppGazebo` if on the `Laptop`).
+
+Once these steps are completed, you can click `Next`. This will take you to a final confirmation page where you can verify all your submissions and fix any mistakes you see, before finally clicking `Save`. One you press `Save`, a message will appear saying your app was successfully saved, and it will be online as soon as we evaluate it!
+
+### Evaluating and submitting the application
+
+Now that you have submitted your application on Robot-Bazaar, two `pull-requests` will be opened in `appsAway` to evaluate and, if need be, change something in the application before we can add it to the database of applications available. To check on the status, you can check the available [`pull-requests`](https://github.com/icub-tech-iit/appsAway/pulls). You will also be tagged in the `pull-request`, so you can instead check your notifications on GitHub. **Note:** The pull-requests can take up to 5 minutes to be opened.
+
+The `pull-requests` will tackle different things:
+- a first `pull-request` will 
+
+
 
 </details>
 
