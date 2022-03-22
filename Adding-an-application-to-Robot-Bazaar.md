@@ -17,7 +17,7 @@ To create your application in an `XML` file, you will have to add each individua
 ```xml
 <module>
     <name>yarpview</name>
-    <parameters>--name /faceRecognizerOutput</parameters>
+    <parameters>--name /dataPlayerOutput</parameters>
     <node>localhost</node>
 </module>
 ```
@@ -33,7 +33,7 @@ You will also have to add `connection` blocks to the `XML` file to identify whic
 ```xml
 <connection>
     <from>/icub/camcalib/left/out</from>
-    <to>/faceLandmarks/image:i</to>
+    <to>/dataPlayerOutput</to>
     <protocol>fast_tcp</protocol>
 </connection>
 ```
@@ -43,3 +43,28 @@ The identifiers in this case are:
 - `<from>`, `</from>`: identifies which `yarp` port the connection is coming from;
 - `<to>`, `</to>`: identifies which `yarp` port it is connecting to;
 - `<protocol>`, `</protocol>` (optional): identifies which protocol to use for this connection. Defaults to TCP if not specified;
+
+<details>
+    <summary>Click here for an example of a complete `XML` file </summary>
+
+```xml
+<application>
+<name>Example XML application</name>
+    <module>
+        <name>yarpdataplayer</name>
+        <parameters>--withExtraTimeCol 1</parameters>
+        <node>localhost</node>
+    </module>
+    <module>
+        <name>yarpview</name>
+        <parameters>--name /dataPlayerOutput</parameters>
+        <node>localhost</node>
+    </module
+    
+    <connection>
+        <from>/icub/camcalib/left/out</from>
+        <to>/dataPlayerOutput</to>
+        <protocol>fast_tcp</protocol>
+    </connection>
+</application>
+```
