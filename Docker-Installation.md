@@ -58,13 +58,26 @@ In order to enable GUI rendering from the docker to your host machine you will n
 <img src="https://miro.medium.com/max/700/1*zMO-bPar1Z1AUUH-O2WBfw.png" alt="drawing" width="400"/>
 </p>
 
-3. **Get your IP adn run xhost**
 
-    The **xhost** program is used to add and delete host names or user names to the list allowed to make connections to the X server. In the case of hosts, this provides a rudimentary form of privacy control and security.
+3. **bidirectional streams**
+
+Our end goal is to create a connection between the `docker container` that runs a graphical application and the `X window system` on our OS X host operating system. We can do this in two ways. Either use Soca or xhost. We had success in using any of these methods. 
+
+  * **Use Socat**
+
+The first thing we need is **socat**, a unix tool that creates two bidirectional streams between two endpoints.
+
+    brew install socat
+
+    socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\"
+
+  * **Use xhost**
+
+The **xhost** program is used to add and delete host names or user names to the list allowed to make connections to the X server. In the case of hosts, this provides a rudimentary form of privacy control and security.
  
-    `ipconfig getifaddr en0` (use **en1** for **wired** connections or **en0** for **wi-fi** connections )
+    ipconfig getifaddr en0 (use **en1** for **wired** connections or **en0** for **wi-fi** connections )
     
-    `xhost + YOUR_IP_ADDR` 
+    xhost + YOUR_IP_ADDR
 
 4. **Test it out** 
  
