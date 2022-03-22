@@ -213,11 +213,87 @@ x-yarp-base: &yarp-base
   network_mode: "host"
   privileged: true
 ```
+#### Defining your services
 
+Services for a `compose` `YML` file are also similar to `swarm`, with some differences. As in `swarm`, you start defining the service the following way:
+- name and pointer to the container block
+```yml
+yMicrophone:
+  <<: *yarp-base
+```
+- `compose` files don't use the `deploy` identifier (all services are deployed in the same machine...). 
+- You can specify specific resources/devices used by this service, using the `devices` identifier:
+```yml
+devices: 
+  - "/dev/snd:/dev/snd"
+```
+- You can also create direct dependencies between services, e.g.: service 1 waits until service 2 is launched before starting:
+```yml
+depends_on:
+  - yMicrophone
+```
+- Finally, like in the `swarm` `YML` files, you specify the command:
+```yml
+command: sh -c "if [ -f "/root/.config/yarp/yarp_namespace.conf" ]; then yarp wait $$(echo $$(cat /root/.config/yarp/yarp_namespace.conf)); else yarp wait /root; fi; yarpdev --device AudioRecorderWrapper --from /root/startaudio.ini"
+```
+
+<details>
+<summary>Click here for a complete example of a compose <code>YML</code> file:</summary>
+
+```yml
+version: "3.7"
+
+x-yarp-base: &yarp-base
+  image: icubteamcode/speech:v2022.02.0_sources
+  environment:
+    - DISPLAY=${DISPLAY}
+    - QT_X11_NO_MITSHM=1
+    - XAUTHORITY=/root/.Xauthority
+    - YARP_FORWARD_LOG_ENABLE=1
+    - YARP_ROBOT_NAME
+    - FILE_INPUT=${KEY_FILE}
+    - PULSE_SERVER=unix:${XDG_RUNTIME_DIR}/pulse/native
+    - XDG_RUNTIME_DIR
+  volumes:
+    - "/tmp/.X11-unix:/tmp/.X11-unix"
+    - "${XAUTHORITY}:/root/.Xauthority"
+    - "${HOME}/${YARP_CONF_PATH}:/root/.config/yarp"
+    - "${HOME}/${APPSAWAY_APP_PATH_NOT_CONSOLE}/key_folder:/root/authorization"
+    - "${XDG_RUNTIME_DIR}/pulse/native:${XDG_RUNTIME_DIR}/pulse/native"
+    - "~/.config/pulse/cookie:/root/.config/pulse/cookie"
+    - "/dev:/dev"
+  ports:
+    - "10000:10000"
+  network_mode: "host"
+  privileged: true
+  #ipc: host
+
+services:
+  yMicrophone:
+    <<: *yarp-base
+    devices: 
+      - "/dev/snd:/dev/snd"
+    command: sh -c "if [ -f "/root/.config/yarp/yarp_namespace.conf" ]; then yarp wait $$(echo $$(cat /root/.config/yarp/yarp_namespace.conf)); else yarp wait /root; fi; yarpdev --device AudioRecorderWrapper --from /root/startaudio.ini"
+  
+  yconnect_audio:
+    <<: *yarp-base
+    depends_on:
+      - yMicrophone
+    command: sh -c "yarp wait /microphone/audio:o; yarp wait /googleSpeech/sound:i; yarp connect /microphone/audio:o /googleSpeech/sound:i tcp"
+
+  yconnect_rpc:
+    <<: *yarp-base
+    depends_on:
+      - yMicrophone
+    command: sh -c "yarp wait /microphone/rpc; yarp wait /googleSpeech/commands:rpc; yarp connect /googleSpeech/commands:rpc /microphone/rpc tcp"
+
+```
 
 </details>
 
-**Important Note:** `docker swarm` `YML` files are not equivalent to `docker compose` ones. Generally, files created for `docker compose` will work in `docker swarm`, with some limitations (some parameters are simply ignored), but the opposite is almost never true!!!!
+</details>
+
+**Important Note:** `docker swarm` `YML` files are not equivalent to `docker compose` ones. Generally, files created for `docker compose` will work in `docker swarm`, with some limitations (some parameters are simply ignored), but **the opposite is almost never true!!!!**
 
 ## Using XML files
 
