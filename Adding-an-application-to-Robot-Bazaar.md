@@ -362,3 +362,57 @@ The identifiers in this case are:
 </details>
 
 </details>
+
+# Adding your application to Robot-Bazaar
+
+Now that you have your application well defined, either through a `XML` or `YML` files, it's time to add your application to the Robot-Bazaar website!
+
+## Verifying your files
+
+Before we start adding your application to the website, you should first double-check that you have all the required files. If your application is in an `XML` file, then you should be good-to-go, but if you developed your application directly with `YML` files (**recommended**) you should make sure you have the following:
+- Your application should **always** have a `main.yml` file containing, at the very least, the `yarpserver` service. Check above to see how to create a `docker swarm` `YML` file;
+- If your application is using any type of device (e.g.: microphone, headset, GUI display), you should have a `composeGui.yml` file including all the services using these devices. Check above on how to create a `docker compose` `YML` file;
+- If your application is using the `iCub` or `iCub3` robot, you should have a `composeHead.yml` file including all services connected to the robot (e.g.: `yarprobotinterface`, icub cameras, etc). Check above how to create a `docker compose` `YML` file;
+
+Once you are sure these files are set correctly, we can start adding your application to Robot-Bazaar! Don't worry if you made a mistake at any point, we will have a last opportunity to fix any issues before making anything public!
+
+<details>
+<summary><h2>Adding your application through Robot-Bazaar</h2></summary>
+
+To start this process, you should access [Robot-Bazaar](https://robot-bazaar.iit.it/homepage). The very first step is to login with your github account:
+
+![login_scrnshot](https://user-images.githubusercontent.com/9463167/159508596-0f1693fb-883b-45df-ba3f-811911c2da72.png)
+
+Clicking on the arrow and selecting `Login` will take you to the `Auth0` authentication page. Use your GitHub credentials to complete the login:
+
+![image](https://user-images.githubusercontent.com/9463167/159508764-7996e4b5-f633-4be2-8ec3-2a7cbd40932a.png)
+
+Once you have successfully logged in you should see your GitHub profile picture and username on the website!
+
+Now we can proceed to the applications. Select the `Applications` tab on the left navigation bar:
+
+![applications_scrnshot](https://user-images.githubusercontent.com/9463167/159510046-2c9cd842-3494-49ba-8c06-74e1de846657.png)
+
+This will open the page with all the available applications in Robot-Bazaar! On this page, on the right, you should see the following button (you must be logged in):
+
+![image](https://user-images.githubusercontent.com/9463167/159510472-0386a04f-a5f4-4e82-85bc-bb37fc6feedf.png)
+
+Clicking it will open a form to add your application! The sections denoted with an * are mandatory. Some important aspects:
+- When selecting a `Category`, bear in mind that `System` should be used for things like base applications (e.g.: Gazebo, Pytorch, robot startup, etc), while `Application` refers to demos and complete deployments with a concrete purpose (e.g.: speech processing, face recognition demos, etc);
+- `Complexity` is an indication of how many steps are required to make the application work, not the amount of work put into it. This is an indication for the user;
+- `Dependencies` allows you to add particular dependencies for your application. For example, in a speech application, you might want to add `microphone` as a dependency;
+- `Requirements` is a list of the necessary steps taken before launching the application. For example, if you are using the robot, it might be necessary that the robot motors are on;
+- `Available Platforms` indicates where this application can be used. You can specify one or both, depending on whether your applications runs only on the robots, only on a simulator/laptop, or in both situations;
+- `Compatible Robots` indicates which robots allow the deployment of your application. Please keep in mind that the first versions of the iCub (with a `pc104` head) don't support `docker` running on the head;
+- `Available file formats` indicates whether you want to submit your application in an `XML` or `YML` file. All `XML` files are automatically converted into the corresponding `YML` files on the server, however you should keep in mind that this might not be 100% accurate for more complex applications (particularly in relation to the modules that require `GUI` to run);
+- You can upload some files to show for your application (e.g.: screenshots of the application running), and also some images explaining the architecture (both are optional);
+
+Once these steps are completed, the user can select `Next` to proceed to the next page of the form. 
+
+</details>
+
+<details>
+<summary><h2>Adding your application through AppsAway</h2></summary>
+
+</details>
+
