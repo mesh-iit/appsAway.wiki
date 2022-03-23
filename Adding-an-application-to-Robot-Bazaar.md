@@ -6,7 +6,7 @@ In this page we will describe all the necessary steps to create your own demo/ap
 
 # Creating your own application
 
-There are two main methods for adding your application to the `Robot-Bazaar` website: using an already existing `XML` file (common for `iCub` applications), or you can define your own `YML` files.
+There are two main methods for adding your application to the `Robot-Bazaar` website: using an already existing `XML` file (common for `iCub` applications), or you can define your own `YML` files. To run your application with the RAPID system from `Robot-Bazaar` you need also to set up the application `GUI`, designing the corresponding `gui_conf.ini` file.
 
 ## Using YML files
 
@@ -362,6 +362,16 @@ The identifiers in this case are:
 </details>
 
 </details>
+
+## Designing the gui_conf.ini file
+
+When a user launches an application through the RAPID system, they will be face with the application `GUI` containing a number of options. This `GUI` can go from extremely simple like here:
+
+![image](https://user-images.githubusercontent.com/9463167/159711752-c5eccca2-cd01-4ab1-9d78-503d5753dece.png)
+
+To more complex ones, like bellow:
+
+
 
 # Adding your application to Robot-Bazaar
 
