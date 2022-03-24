@@ -374,7 +374,7 @@ This `GUI` can go from extremely simple like here:
 
 ![image](https://user-images.githubusercontent.com/9463167/159875485-93fab875-7567-4de6-b1a9-d87a4149ae05.png)
 
-To more complex ones, like bellow:
+To more complex ones, like below:
 
 ![image](https://user-images.githubusercontent.com/9463167/159874599-9d913e6c-2b82-4763-80a7-5565691642c4.png)
 
@@ -391,9 +391,70 @@ title "Google Dialog"
 [top options] 
 ImageName "images/googledialogflow_medium.png"
 ``` 
-- Right options - this is a list of options to define the right portion of the `GUI`. This is usually the section with the different buttons, text boxes, etc. There are several different buttons/options you can use:
-  - 
+- Right options - this is a list of options to define the right portion of the `GUI`. This is usually the section with the different buttons, text boxes, etc. There are several different buttons/options you can use, and they are defined with the following structure:
+```python
+########################################################## right options ######################################################################
+###############################################################################################################################################
+# Button type     # button title                    # button text       # variable name     # value       # initial status  # ticked          #
+# radioButton     # ""                              # "robot cameras"   # ROBOT_CAMERAS     # yes         # on              # None            #
+# textEditButton  # ""                              # "text input"      # INPUT_BUTTON      # None        # on              # None            #
+# textEditBox     # "Insert the name of your agent" # "text input"      # INPUT_BOX         # None        # on              # None            #
+# fileInput       # ""                              # "Google file"     # FILE_INPUT        # None        # on              # None            #
+# toggleButton    # ""                              # "Google Input"    # GOOGLE_INPUT      # true/false  # on              # ticked/unticked #
+# dropdownList    # "Language of the dialogflow:"   # "Language sel"    # LANG_INPUT        # en-US/it-IT # off             # None            #
+# pushButtom      # ""                              # "Try your voice!" # AUDIO_INPUT       # None        # on              # None            #
+###############################################################################################################################################
+```
+In particular:
 
+**radioButton** 
+
+This is a toggle button. The text associated to the button can be inserted on the <b><u>second</u></b> string. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! The value in this variable is a `boolean`, set to `true` if the button is selected, `false` otherwise. An example of a `radioButton` can be seen below:
+- Definition: 
+```ini
+radioButton "" "robot camera" RADIO_INPUT None on None
+radioButton "" "Custom port" CUSTOM_PORT None on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159886177-864a7944-1fba-4f31-868e-7a2a0180ec3a.png)
+
+**textEditButton**
+
+This is a composite button, merging a toggle button with a text box that is only active if the button is selected. The text associated with the button is defined on the <b><u>second</u></b> string, while the `variable name` is displayed inside the text box. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! The value in this variable will be the string the user inserts on the text box. An example of this button can be seen below:
+- Definition:
+```ini
+textEditButton "" "Custom image-streaming port" CUSTOM_PORT None on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159889867-ef18a425-120c-4195-9ef4-4354a816aa33.png)
+
+**textEditBox**
+
+This button is not a button - it is a text box. The text associated with the button is defined on the <b><u>first</u></b> string, while the `variable name` is displayed inside the text box. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! The value in this variable will be the string the user inserts on the text box. An example of this button can be seen below:
+- Definition:
+```ini
+textEditBox "Left custom port" "" LEFT_CUSTOM_PORT None on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159892806-6d63105e-3029-42f4-a82e-ffb0155fda2f.png)
+
+**fileInput**
+
+This button is a text box specifically tailored for adding files to your application, e.g.: `key` files. The text associated with the button is defined on the <b><u>first</u></b> string, while the `variable name` is displayed inside the text box. Visually, there is no difference between this button and the **textEditBox**, however there are some differences when using the input from this box: name of the file will be stored in the variable defined by `variable name`, and the path to the file is saved in the same variable with `_PATH` appended to it, e.g.: `FILE_INPUT` and `FILE_INPUT_PATH`. To use either of these variables you need to make sure they are defined in `environment:` in your `YML` files! An example of this button can be seen below:
+- Definition:
+```ini
+fileInput "Google key json file (required):" "" KEY_FILE None on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159895632-9b4a3561-2cea-4a93-be93-e5a081ef3487.png)
 
 
 </details>
