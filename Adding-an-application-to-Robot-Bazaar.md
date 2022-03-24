@@ -503,6 +503,71 @@ Many applications have some dependencies in their options, e.g.: you should not 
 
 This consist of a set of logical connections between the buttons and their respective options, so that a user is not able to select the option to run `module B` before selecting `module A`. 
 
+The connections are defined as `logical operations` between `predicates`. 
+
+`Predicates` are blocks contained by `{}`, defined as follows:
+```
+{variable trigger effect}
+```
+where:
+- `variable` is the `variable name` used when defining the button, e.g.: `FILE_INPUT`;
+- `trigger` is a boolean variable which can be `selected/unselected`;
+- `effect` is a boolean variable which can be `enable/disable`;
+
+An example would be, <i>enable button when FILE_INPUT is filled </i>:
+```
+{FILE_INPUT selected enable}
+```
+
+`Logical operations` are delimited by `()`, and may contain multiple `predicates`, `logical operands` and even other `logical operations` inside them.
+
+A simple button dependency, without any `logical operands`, can then be written as:
+```
+Dependency - START_BUTTON - ( {FILE_INPUT selected enable} )
+```
+
+which would be translated into <i> START_BUTTON is only active when FILE_INPUT is filled </i>.
+
+A button can depend on multiple other buttons (e.g.: you want to have the `start Application` button only when some options have been set). We can easily chain dependencies by creating `logical operations` with multiple `predicates` and `logical operands`. We have defined the following `logical operands`: `AND`, written as `&&`; and `OR`, written `||`. 
+
+An example of the use of these operations is the following:
+
+Statement - "I want my `start application` button to be on only when the user selects VOICE_INPUT and VOICE_LANGUAGE, or TEXT_INPUT"
+```
+Dependency - START_BUTTON - ( ( {VOICE_INPUT selected enable} && {VOICE_LANGUAGE selected enable} ) || {TEXT_INPUT selected enable} )
+```
+
+Using these `predicates` and `logical operations` you can control the combinations of available options that the user can select.
+
+#### Button Options
+
+On final configuration option for the `GUI`, which is used **only if you have `dropdownList` buttons that depend on eachother**, os the configuration of `Button Options`. 
+
+In here you can specify dependencies between entries of a `dropdownList`, and the entries that become available in another. To specify these dependencies, we can define a `OptionList` as follows:
+```
+OptionList - CHILD_LIST - PARENT_LIST [parent_list_options] [[child_options_based_on_parent_1],[child_options_based_on_parent_2]]
+```
+where:
+- `PARENT_LIST` is the parent `dropdownList` button;
+- `CHILD_LIST` is the child (dependent) `dropdownList` button;
+- the first list is the list of options for `PARENT_LIST`;
+- the second list is a list of lists, where each list is a list of options for `CHILD_LIST` when a particular value is selected for `PARENT_LIST`
+
+For example, lets consider an application like `googleDialog`, where a user can select different languages, but then within each language, can select multiple voices. The list of available voices depends on the language the user selects, so we have two `dropdownList` buttons with dependencies between themselves.
+
+```
+OptionList - VOICE_NAME_INPUT - LANGUAGE_SYNTHESIS_INPUT [en-US/it-IT] [[en-US-Wavenet-A/en-US-Wavenet-B/en-US-Wavenet-C/en-US-Wavenet-D/en-US-Wavenet-E/en-US-Wavenet-F/en-US-Wavenet-G/en-US-Wavenet-H/en-US-Wavenet-I/en-US-Wavenet-J],[it-IT-Wavenet-A/it-IT-Wavenet-B/it-IT-Wavenet-C/it-IT-Wavenet-D]]
+```
+
+With this dependency defined, we will have different choices for the voice depending on the language:
+
+![image](https://user-images.githubusercontent.com/9463167/159929698-53559825-0e7e-4666-bf19-7792ca325fb3.png)
+![image](https://user-images.githubusercontent.com/9463167/159929823-83e67fca-0ed7-483c-8edb-0caa5fdba2a6.png)
+
+
+
+
+
 </details>
 
 # Adding your application to Robot-Bazaar
