@@ -363,15 +363,40 @@ The identifiers in this case are:
 
 </details>
 
-## Designing the gui_conf.ini file
+## Application GUI
 
-When a user launches an application through the RAPID system, they will be face with the application `GUI` containing a number of options. This `GUI` can go from extremely simple like here:
+When a user launches an application through the RAPID system, they will be presented with the application `GUI` containing a number of options. This `GUI` is how the user controls the application in his machine. They will be able to set options (depending on the application) and start/stop the application. This `GUI` runs entirely in a container, so no installation is required on the host machine. Check below to see how to configure the `GUI` for your specific application.
 
-![image](https://user-images.githubusercontent.com/9463167/159711752-c5eccca2-cd01-4ab1-9d78-503d5753dece.png)
+<details>
+<summary><h3>Designing the gui_conf.ini file</h3></summary>
+
+This `GUI` can go from extremely simple like here:
+
+![image](https://user-images.githubusercontent.com/9463167/159875485-93fab875-7567-4de6-b1a9-d87a4149ae05.png)
 
 To more complex ones, like bellow:
 
+![image](https://user-images.githubusercontent.com/9463167/159874599-9d913e6c-2b82-4763-80a7-5565691642c4.png)
 
+When you create your application, you can also configure which options will work with your application. This is done through a `gui_conf.ini` file that is uploaded together with the rest of the files of your application.
+
+In this file, you need the following fields:
+- Setup - this will have the title of your application, displayed on the top of the `GUI` window:
+```
+[setup] 
+title "Google Dialog" 
+```
+- Top options - this consists on a list of options to define the top portion of the `GUI`. In here you can specify the image to display in the `GUI` (path to the image inside the `demo` folder):
+```
+[top options] 
+ImageName "images/googledialogflow_medium.png"
+``` 
+- Right options - this is a list of options to define the right portion of the `GUI`. This is usually the section with the different buttons, text boxes, etc. There are several different buttons/options you can use:
+  - 
+
+
+
+</details>
 
 # Adding your application to Robot-Bazaar
 
