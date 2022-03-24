@@ -539,6 +539,10 @@ Dependency - START_BUTTON - ( ( {VOICE_INPUT selected enable} && {VOICE_LANGUAGE
 
 Using these `predicates` and `logical operations` you can control the combinations of available options that the user can select.
 
+Finally, you can also set a starting state for the button (enabled/disabled) directly when you create the button. For this, you can change the `initial status` of a button directly in its definition within `right options`, e.g.:
+- enabled: `toggleButton "" "Speech-to-text" GOOGLE_INPUT True/False on unticked`
+- disabled: `toggleButton "" "Speech-to-text" GOOGLE_INPUT True/False off unticked`
+
 #### Button Options
 
 On final configuration option for the `GUI`, which is used **only if you have `dropdownList` buttons that depend on eachother**, os the configuration of `Button Options`. 
@@ -564,9 +568,43 @@ With this dependency defined, we will have different choices for the voice depen
 ![image](https://user-images.githubusercontent.com/9463167/159929698-53559825-0e7e-4666-bf19-7792ca325fb3.png)
 ![image](https://user-images.githubusercontent.com/9463167/159929823-83e67fca-0ed7-483c-8edb-0caa5fdba2a6.png)
 
+<details>
+<summary><h4>Example of complete <code>gui_conf.ini</code> file</h4></summary>
 
+```ini
+[setup] 
+title "Google Dialog" 
 
+[top options] 
+ImageName "images/googledialogflow_medium.png"
+ 
+[right options]
+fileInput "Google key json file (required):" "" KEY_FILE None on None
+textEditBox "Insert the name of your agent:" "" INPUT_BOX None on None
+dropdownList "Language of the dialogflow:" "" LANGUAGE_SYNTHESIS_INPUT en-US/it-IT/pt-PT/fr-FR/en-GB on None
+toggleButton "" "Speech-to-text" GOOGLE_INPUT True/False on unticked
+toggleButton "" "Google dialog" GOOGLE_DIALOG_INPUT True/False off ticked
+toggleButton "" "Text-to-speech" GOOGLE_SYNTHESIS_INPUT True/False on unticked
+dropdownList "Voice types: " "" VOICE_NAME_INPUT en-US-Wavenet-A/en-US-Wavenet-B/en-US-Wavenet-C/en-US-Wavenet-D/en-US-Wavenet-E/en-US-Wavenet-F/en-US-Wavenet-G/en-US-Wavenet-H/en-US-Wavenet-I/en-US-Wavenet-J on None
+audioInput "" "Try your voice!" AUDIO_INPUT ${HOME}/teamcode/appsAway/demos/googleDialog/gui/images/audioicon.png on None
 
+[Button hierarchy]
+Dependency - VOICE_NAME_INPUT - ( {GOOGLE_SYNTHESIS_INPUT selected enable} ) 
+Dependency - AUDIO_INPUT - ( {GOOGLE_SYNTHESIS_INPUT selected enable} )
+Dependency - START_BUTTON - ( {KEY_FILE selected enable} && {INPUT_BOX selected enable} )
+
+[Button Options]
+OptionList - VOICE_NAME_INPUT - LANGUAGE_SYNTHESIS_INPUT [en-US/fr-FR/en-GB/pt-PT/it-IT] [[en-US-Wavenet-A/en-US-Wavenet-B/en-US-Wavenet-C/en-US-Wavenet-D/en-US-Wavenet-E/en-US-Wavenet-F/en-US-Wavenet-G/en-US-Wavenet-H/en-US-Wavenet-I/en-US-Wavenet-J],[fr-FR-Wavenet-A/fr-FR-Wavenet-B/fr-FR-Wavenet-C/fr-FR-Wavenet-D],[en-GB-Wavenet-A/en-GB-Wavenet-B/en-GB-Wavenet-C/en-GB-Wavenet-D],[pt-PT-Wavenet-A/pt-PT-Wavenet-B/pt-PT-Wavenet-C/pt-PT-Wavenet-D],[it-IT-Wavenet-A/it-IT-Wavenet-B/it-IT-Wavenet-C/it-IT-Wavenet-D]]
+
+```
+
+</details>
+
+### Setting up `gui` folder
+
+When adding the application to the website, you will be asked to add a `gui` folder. This folder should contain the following files/folders:
+- `images` folder - folder containing the images needed by the `GUI` (usually only the image specified in `ImageName` in the `gui_conf.ini`)
+- `gui_conf.ini` file
 
 </details>
 
