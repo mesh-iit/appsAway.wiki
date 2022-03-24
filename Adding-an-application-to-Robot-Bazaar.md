@@ -381,17 +381,20 @@ To more complex ones, like below:
 When you create your application, you can also configure which options will work with your application. This is done through a `gui_conf.ini` file that is uploaded together with the rest of the files of your application.
 
 In this file, you need the following fields:
-- Setup - this will have the title of your application, displayed on the top of the `GUI` window:
+#### Setup 
+This will have the title of your application, displayed on the top of the `GUI` window:
 ```
 [setup] 
 title "Google Dialog" 
 ```
-- Top options - this consists on a list of options to define the top portion of the `GUI`. In here you can specify the image to display in the `GUI` (path to the image inside the `demo` folder):
+#### Top options
+This consists of a list of options to define the top portion of the `GUI`. In here you can specify the image to display in the `GUI` (path to the image inside the `demo` folder):
 ```
 [top options] 
 ImageName "images/googledialogflow_medium.png"
 ``` 
-- Right options - this is a list of options to define the right portion of the `GUI`. This is usually the section with the different buttons, text boxes, etc. There are several different buttons/options you can use, and they are defined with the following structure:
+#### Right options 
+This is a list of options to define the right portion of the `GUI`. This is usually the section with the different buttons, text boxes, etc. There are several different buttons/options you can use, and they are defined with the following structure:
 ```python
 ########################################################## right options ######################################################################
 ###############################################################################################################################################
@@ -402,14 +405,14 @@ ImageName "images/googledialogflow_medium.png"
 # fileInput       # ""                              # "Google file"     # FILE_INPUT        # None        # on              # None            #
 # toggleButton    # ""                              # "Google Input"    # GOOGLE_INPUT      # true/false  # on              # ticked/unticked #
 # dropdownList    # "Language of the dialogflow:"   # "Language sel"    # LANG_INPUT        # en-US/it-IT # off             # None            #
-# pushButtom      # ""                              # "Try your voice!" # AUDIO_INPUT       # None        # on              # None            #
+# audioInput      # ""                              # "Try your voice!" # AUDIO_INPUT       # None        # on              # None            #
 ###############################################################################################################################################
 ```
 In particular:
 
 **radioButton** 
 
-This is a toggle button. The text associated to the button can be inserted on the <b><u>second</u></b> string. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! The value in this variable is a `boolean`, set to `true` if the button is selected, `false` otherwise. An example of a `radioButton` can be seen below:
+This is a toggle button (selecting it **will** unselect all other `radioButtons`). The text associated to the button can be inserted on the <b><u>second</u></b> string. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! The value in this variable is a `boolean`, set to `true` if the button is selected, `false` otherwise. An example of a `radioButton` can be seen below:
 - Definition: 
 ```ini
 radioButton "" "robot camera" RADIO_INPUT None on None
@@ -456,6 +459,49 @@ fileInput "Google key json file (required):" "" KEY_FILE None on None
 
 ![image](https://user-images.githubusercontent.com/9463167/159895632-9b4a3561-2cea-4a93-be93-e5a081ef3487.png)
 
+**toggleButton**
+
+This button is an independent toggle button (selecting it **will not** unselect all other `toggleButtons`). The text associated to the button can be inserted on the <b><u>second</u></b> string. You can configure the initial status of the button (when the `GUI` first opens) by setting the `ticked` value to `ticked/unticked`. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! There are two possible string output values, as defined in the `value` entry, where the first value is used if the button is `ticked` while the second is `unticked`, e.g.: `True/False`. An example of a `toggleButton` can be seen below: 
+- Definition:
+```ini
+toggleButton "" "Speech-to-text" GOOGLE_INPUT True/False on unticked
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159898217-d1f0f86e-822e-4829-9fee-41fa58321765.png)
+
+**dropdownList**
+
+This is a drop-down type of button, with many possible choices. The text associated to the button can be inserted on the <b><u>first</u></b> string. To use the result of this button on the application, you need to make sure the `variable name` is the exact same as the one listed in `environment:` in your `YML` files! There are many possible string output values, as defined in the `value` entry, where the first value is the one set as `default` when the `GUI` is first opened, e.g.: `en-US/it-IT/pt-PT`. An example of a `dropdownList` can be seen below:
+- Definition:
+```ini
+dropdownList "Language of the dialogflow:" "" LANGUAGE_SYNTHESIS_INPUT en-US/it-IT/pt-PT/fr-FR/en-GB on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159899508-3b834a14-e5c9-40ab-844e-87f48e465608.png)
+
+![image](https://user-images.githubusercontent.com/9463167/159899587-c429d9e4-894a-4763-8c21-65568b49d104.png)
+
+**audioInput**
+
+This type of button is a particular case for our `googleSpeech` applications, and allows the user to play a voice depending on which language was selected. It will most likely not work unless you are working with this type of applications! Additionally, it is not an option "per-se", but a way for the user to test his current selections.
+- Definition:
+```ini
+audioInput "" "Try your voice!" AUDIO_INPUT None on None
+```
+
+- Result:
+
+![image](https://user-images.githubusercontent.com/9463167/159900761-651205d6-98e5-45d5-bace-c4da94333ca2.png)
+
+#### Button Hierarchy
+
+Many applications have some dependencies in their options, e.g.: you should not run `module A` unless you run also `module B`. This makes it harder for the user to decide which options to use, since they would have to know these dependencies. Instead, we provide an alternative, by building a `Button Hierarchy`!
+
+This consist of a set of logical connections between the buttons and their respective options, so that a user is not able to select the option to run `module B` before selecting `module A`. 
 
 </details>
 
