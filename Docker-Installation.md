@@ -122,6 +122,10 @@ In order to enable GUI rendering from the docker to your host machine you will n
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="100"/>
 </p>
 
+If you get any errors while installing Docker on you Windows machine, just look at this file: 
+[Troubleshooting when installing Docker on Windows.odt](https://github.com/icub-tech-iit/appsAway/files/8631285/Troubleshooting.when.installing.Docker.on.Windows.odt)
+.
+
 ### 👨🏻‍💻 Maintainers
 This page is maintained by:
 
