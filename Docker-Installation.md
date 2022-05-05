@@ -99,7 +99,7 @@ A native **Windows** application which delivers all Docker tools to your Windows
 Please follow the [official instructions](https://docs.docker.com/docker-for-windows/install/) to proceed with the installation.
 
 If you get any errors during the installation, just look at this file: 
-[Troubleshooting when installing Docker on Windows.pdf](https://github.com/icub-tech-iit/appsAway/files/8631375/Troubleshooting.when.installing.Docker.on.Windows.pdf).
+[Troubleshooting when installing Docker on Windows.pdf](https://github.com/icub-tech-iit/appsAway/files/8632631/Troubleshooting.when.installing.Docker.on.Windows.pdf)
 
 In order to enable GUI rendering from the docker to your host machine you will need to complete these **simple extra steps**:
 
