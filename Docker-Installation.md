@@ -31,6 +31,8 @@ X11 (X Windows System) is the **GUI environment in Unix operating systems**. Sin
 <img src="https://i.stack.imgur.com/B9vIw.png" alt="drawing" width="100"/>
 </p>
 
+Note: if you have `Xubuntu`, you might need to additionally run the following command: `xhost local:root`
+
 <img align="left" width="40" src="https://docs.docker.com/images/apple_48.svg"> 
 
 ### Install Docker Desktop on Mac
